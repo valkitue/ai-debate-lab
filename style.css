@@ -1,0 +1,218 @@
+
+:root {
+    --background: #0b1120;
+    --panel: #151f32;
+    --panel-light: #1e2b40;
+    --border: #2b3a50;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b82f6;
+    --purple: #a78bfa;
+    --green: #10b981;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.header {
+    padding: 28px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.main {
+    width: min(950px, 94%);
+    margin: 30px auto;
+}
+
+section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.debate-info p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 13px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    margin-bottom: 12px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.agents {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.agent {
+    border-radius: 12px;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.agent h3 {
+    margin-bottom: 8px;
+}
+
+.agent p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.chatgpt {
+    border-top: 3px solid var(--blue);
+}
+
+.claude {
+    border-top: 3px solid var(--purple);
+}
+
+.conversation {
+    min-height: 260px;
+}
+
+#messages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.welcome {
+    color: var(--muted);
+    text-align: center;
+    padding: 40px 10px;
+}
+
+.message {
+    padding: 15px;
+    border-radius: 10px;
+    background: var(--panel-light);
+    border-left: 3px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.message.chatgpt {
+    border-left-color: var(--blue);
+}
+
+.message.claude {
+    border-left-color: var(--purple);
+}
+
+.message.user {
+    border-left-color: var(--green);
+}
+
+.message strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.message p {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.message button {
+    margin-top: 12px;
+    font-size: 12px;
+    padding: 8px 12px;
+}
+
+.message-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .main {
+        margin: 15px auto;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    .agents {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        width: 100%;
+    }
+}
