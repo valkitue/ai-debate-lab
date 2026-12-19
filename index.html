@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+
+    <title>AI Debate Lab</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="app">
+        <header class="header">
+            <h1>AI Debate Lab</h1>
+            <p>Votre laboratoire de collaboration entre intelligences artificielles.</p>
+        </header>
+
+        <main class="main">
+
+            <section class="debate-info">
+                <h2>Salle de débat</h2>
+                <p id="debate-status">En attente d'un nouveau débat</p>
+                <input
+                    type="text"
+                    id="debate-topic"
+                    placeholder="Quel sujet souhaitez-vous étudier ?"
+                >
+                <button id="new-debate">Créer un débat</button>
+            </section>
+
+            <section class="agents">
+                <div class="agent chatgpt">
+                    <h3>ChatGPT</h3>
+                    <p>Analyse et raisonnement</p>
+                </div>
+
+                <div class="agent claude">
+                    <h3>Claude</h3>
+                    <p>Critique et contre-analyse</p>
+                </div>
+            </section>
+
+            <section class="conversation">
+                <h2>Conversation</h2>
+                <div id="messages">
+                    <p class="welcome">
+                        Bienvenue dans AI Debate Lab.
+                        Créez un débat pour commencer.
+                    </p>
+                </div>
+            </section>
+
+            <section class="message-editor">
+                <select id="sender">
+                    <option value="user">Moi</option>
+                    <option value="chatgpt">ChatGPT</option>
+                    <option value="claude">Claude</option>
+                </select>
+
+                <textarea
+                    id="message-input"
+                    placeholder="Écrivez votre message..."
+                    rows="4"
+                ></textarea>
+
+                <button id="send-message">Envoyer</button>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>AI Debate Lab — Version 0.1</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
