@@ -216,3 +216,38 @@ footer {
         width: 100%;
     }
 }
+
+/* TRANSMISSION ENTRE LES IA */
+
+.transmission-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.claude-button {
+    background: #7c3aed;
+}
+
+.transmission h3 {
+    font-size: 15px;
+    margin: 15px 0 10px;
+}
+
+#generated-prompt {
+    min-height: 220px;
+    line-height: 1.6;
+}
+
+#transmission-status {
+    color: var(--green);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media (max-width: 500px) {
+    .transmission-buttons {
+        grid-template-columns: 1fr;
+    }
+}
