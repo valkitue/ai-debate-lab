@@ -70,6 +70,40 @@
                 <button id="send-message">Envoyer</button>
             </section>
 
+<section class="transmission">
+    <h2>Transmission entre les IA</h2>
+
+    <p>
+        Prépare automatiquement le prochain message
+        à transmettre à l'intelligence artificielle.
+    </p>
+
+    <div class="transmission-buttons">
+        <button id="prepare-chatgpt">
+            Préparer pour ChatGPT
+        </button>
+
+        <button id="prepare-claude" class="claude-button">
+            Préparer pour Claude
+        </button>
+    </div>
+
+    <h3>Message préparé</h3>
+
+    <textarea
+        id="generated-prompt"
+        rows="12"
+        readonly
+        placeholder="Le message destiné à l'autre IA apparaîtra ici..."
+    ></textarea>
+
+    <button id="copy-prompt">
+        Copier le message préparé
+    </button>
+
+    <p id="transmission-status" aria-live="polite"></p>
+</section>
+
         </main>
 
         <footer>
