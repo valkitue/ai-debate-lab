@@ -216,3 +216,166 @@ messageInput.addEventListener("keydown", event => {
 
 // Initialisation
 loadData();
+
+// =====================================
+// TRANSMISSION INTELLIGENTE ENTRE LES IA
+// =====================================
+
+const prepareChatGPTButton =
+    document.getElementById("prepare-chatgpt");
+
+const prepareClaudeButton =
+    document.getElementById("prepare-claude");
+
+const generatedPrompt =
+    document.getElementById("generated-prompt");
+
+const copyPromptButton =
+    document.getElementById("copy-prompt");
+
+const transmissionStatus =
+    document.getElementById("transmission-status");
+
+function generatePrompt(target) {
+    const debate = getCurrentDebate();
+
+    if (!debate) {
+        alert("Créez d'abord un débat.");
+        return;
+    }
+
+    const names = {
+        user: "UTILISATEUR",
+        chatgpt: "CHATGPT",
+        claude: "CLAUDE"
+    };
+
+    const history = debate.messages.length
+        ? debate.messages.map((message, index) => {
+            return (
+                "\n--- MESSAGE " + (index + 1) +
+                " : " + names[message.sender] +
+                " ---\n" +
+                message.content
+            );
+        }).join("\n")
+        : "Aucun message n'a encore été envoyé.";
+
+    let instructions;
+
+    if (target === "claude") {
+        instructions = `
+TU ES CLAUDE, L'ANALYSTE CRITIQUE.
+
+Ton rôle :
+- Examiner indépendamment les raisonnements précédents.
+- Identifier les erreurs factuelles et logiques.
+- Contester les hypothèses insuffisamment justifiées.
+- Proposer des contre-arguments solides.
+- Vérifier les calculs lorsque les données sont disponibles.
+- Distinguer les faits des estimations.
+- Reconnaître les arguments pertinents de ChatGPT.
+- Ne jamais inventer de données ou de sources.
+
+Tu dois produire une critique structurée et argumentée.
+Ne cherche pas artificiellement le désaccord.
+Si tu es en désaccord, explique pourquoi.
+Si tu es d'accord, explique pourquoi.
+
+Termine par les questions auxquelles ChatGPT doit répondre.
+`;
+    } else {
+        instructions = `
+TU ES CHATGPT, L'ANALYSTE ET LE RAPPORTEUR.
+
+Ton rôle :
+- Réaliser une analyse rigoureuse et indépendante.
+- Répondre aux objections précédentes de Claude.
+- Examiner chaque critique point par point.
+- Corriger tes erreurs si elles sont démontrées.
+- Défendre tes conclusions uniquement avec des arguments solides.
+- Identifier les informations manquantes.
+- Distinguer faits, hypothèses et estimations.
+- Ne jamais inventer de données ou de sources.
+
+Ne cherche pas artificiellement le consensus.
+Si un désaccord est justifié, conserve-le et explique-le.
+
+Termine par les prochaines questions à approfondir.
+`;
+    }
+
+    const prompt = `
+AI DEBATE LAB
+=================================
+
+SUJET DU DÉBAT :
+${debate.topic}
+
+TON INTERLOCUTEUR :
+${target === "claude" ? "ChatGPT" : "Claude"}
+
+${instructions}
+
+RÈGLES COMMUNES :
+1. Lis intégralement l'historique.
+2. Ne considère aucune affirmation comme vraie uniquement
+   parce qu'une autre IA l'a formulée.
+3. Vérifie les éléments vérifiables.
+4. Cite les sources lorsque tu utilises des informations externes.
+5. Signale clairement les incertitudes.
+6. Ne répète pas inutilement les arguments déjà établis.
+7. Apporte une réelle valeur ajoutée à chaque intervention.
+
+HISTORIQUE COMPLET DU DÉBAT :
+=================================
+${history}
+
+=================================
+TA MISSION MAINTENANT :
+
+Analyse le dernier échange et apporte ta contribution.
+Réponds de manière structurée, précise et approfondie.
+`;
+
+    generatedPrompt.value = prompt;
+
+    transmissionStatus.textContent =
+        "Message préparé pour " +
+        (target === "claude" ? "Claude." : "ChatGPT.");
+
+    generatedPrompt.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+prepareChatGPTButton.addEventListener("click", () => {
+    generatePrompt("chatgpt");
+});
+
+prepareClaudeButton.addEventListener("click", () => {
+    generatePrompt("claude");
+});
+
+copyPromptButton.addEventListener("click", async () => {
+    if (!generatedPrompt.value.trim()) {
+        alert("Préparez d'abord un message.");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(
+            generatedPrompt.value
+        );
+
+        transmissionStatus.textContent =
+            "Message copié avec succès !";
+    } catch (error) {
+        generatedPrompt.focus();
+        generatedPrompt.select();
+
+        transmissionStatus.textContent =
+            "Sélectionnez le texte puis copiez-le manuellement.";
+    }
+});
